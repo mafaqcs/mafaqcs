@@ -593,11 +593,11 @@ ${side}
 </p>
 
 <p align="center">
-  ${img('stack.svg', `Tech I work with: ${cfg.stack.flatMap((g) => g.items).join(', ')}`)}
+  ${img('heatmap.svg', `${fmtN(heat.total)} contributions in the last 6 months`)}
 </p>
 
 <p align="center">
-  ${img('heatmap.svg', `${fmtN(heat.total)} contributions in the last 6 months`)}
+  ${img('stack.svg', `Tech I work with: ${cfg.stack.flatMap((g) => g.items).join(', ')}`)}
 </p>
 
 <p align="center">
