@@ -14,11 +14,6 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/mafaqcs"><img src="assets/card-connect.svg" width="49%" alt="Let's connect: Muhammad Afaq · Köln"></a>
-  <a href="https://github.com/mafaqcs/CurvedTabBar"><img src="assets/card-featured.svg" width="49%" alt="Curved Tab Bar: UIKit tab bar with a floating center button"></a>
-</p>
-
-<p align="center">
   <img src="assets/heatmap.svg" width="100%" alt="3,819 contributions in the last 6 months">
 </p>
 
@@ -36,4 +31,9 @@
 
 <p align="center">
   <img src="assets/stack.svg" width="100%" alt="Tech I work with: Kotlin, Swift, TypeScript, JavaScript, Java, Objective-C, Dart, SQL, Ktor, Coroutines, gRPC &amp; Protobuf, Exposed, Node.js, GraphQL, Keycloak, SwiftUI, UIKit, Combine, Core Data, StoreKit, MapKit, Android, Jetpack Compose, React Native, Expo, Redux, Flutter, Push (APNs &amp; FCM), React, Next.js, Angular, Microservices, Event-driven, Domain-Driven Design, Functional programming, Clean Architecture, MVVM, GitHub Actions, GitLab CI, Jenkins, Xcode Cloud, Fastlane, TestFlight, App Store &amp; Play, Docker, PostgreSQL, Flyway, Firebase, MongoDB, Realm, SQLite, Kotest &amp; MockK, JUnit, Testcontainers, XCTest, Crashlytics, Sentry, Dependency-Track">
+</p>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/mafaqcs"><img src="assets/card-connect.svg" width="49%" alt="Let's connect: Muhammad Afaq · Köln"></a>
+  <a href="https://github.com/mafaqcs/CurvedTabBar"><img src="assets/card-featured.svg" width="49%" alt="Curved Tab Bar: UIKit tab bar with a floating center button"></a>
 </p>

@@ -525,15 +525,17 @@ export function linkCard({ eyebrow, title, subtitle, cta }) {
   return svg(w, h, `${title}: ${subtitle}`, out);
 }
 
-export function stackCard(groups) {
-  const tools = groups.reduce((n, g) => n + g.items.length, 0);
-  let out = heading('What I build with', `${tools} tools · ${groups.length} areas`);
-  const labelW = 128;
+export function stackCard(groups, note = 'many tools · always growing') {
+  let out = heading('What I build with', note);
+  const tagW = 112; // every area label sits in a same-width accent box
+  const labelW = tagW + 16;
   const chipH = 32;
   let y = 74;
   groups.forEach((g, gi) => {
     out += `<g>`;
-    out += text(PAD, y + 20, g.label.toUpperCase(), { mono: true, size: 10.5, fill: T.muted, ls: 1.2 });
+    out +=
+      rect(PAD, y, tagW, chipH, { rx: 8, fill: T.yellowTint, stroke: T.yellow }) +
+      text(PAD + tagW / 2, y + 20, g.label.toUpperCase(), { mono: true, size: 10.5, weight: 700, fill: T.yellow, ls: 1.2, anchor: 'middle' });
     let x = PAD + labelW;
     for (const item of g.items) {
       const hot = g.highlight?.includes(item);
@@ -652,10 +654,6 @@ ${links}
 </p>
 
 <p align="center">
-${side}
-</p>
-
-<p align="center">
   ${img('heatmap.svg', `${fmtN(heat.total)} contributions in the last 6 months`)}
 </p>
 
@@ -675,6 +673,10 @@ ${cfg.impact ? `
 
 <p align="center">
   ${img('stack.svg', `Tech I work with: ${cfg.stack.flatMap((g) => g.items).join(', ')}`)}
+</p>
+
+<p align="center">
+${side}
 </p>
 `;
 }
@@ -701,7 +703,7 @@ async function main() {
   const files = {
     'assets/header.svg': headerCard(cfg),
     'assets/stats.svg': statsCard(stats, stamp, since),
-    'assets/stack.svg': stackCard(cfg.stack),
+    'assets/stack.svg': stackCard(cfg.stack, cfg.stackNote),
     'assets/heatmap.svg': heatmapCard(heat),
     'assets/months.svg': monthsCard(stats),
     'README.md': readme(cfg, stats, heat, featuredUrl).replace(/\n{3,}/g, '\n\n'),

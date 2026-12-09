@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseCalendarHtml, computeStats, heatWindow, heatLevels, toMs, toISO, applyAccent, T } from './generate.mjs';
+import { parseCalendarHtml, computeStats, heatWindow, heatLevels, toMs, toISO, applyAccent, T, stackCard } from './generate.mjs';
 
 const DAY = 86_400_000;
 const series = (end, n, f) => Array.from({ length: n }, (_, i) => {
@@ -76,4 +76,12 @@ test('accent colour drives the yellow and the heatmap shades', () => {
   // shades get brighter from quiet to busy days
   const lum = (c) => [1, 3, 5].reduce((n, i) => n + parseInt(c.slice(i, i + 2), 16), 0);
   for (let i = 1; i < T.heat.length; i++) assert.ok(lum(T.heat[i]) > lum(T.heat[i - 1]));
+});
+
+test('stack card shows the configured note and boxes each area label in the accent', () => {
+  applyAccent('#FFF500');
+  const svg = stackCard([{ label: 'mobile', items: ['SwiftUI', 'Combine'] }], 'many tools · always growing');
+  assert.match(svg, />many tools · always growing</);
+  assert.doesNotMatch(svg, /\d+ tools/);
+  assert.match(svg, /<rect [^>]*stroke="#FFF500"[^>]*\/>\s*<text [^>]*fill="#FFF500"[^>]*>MOBILE<\/text>/);
 });

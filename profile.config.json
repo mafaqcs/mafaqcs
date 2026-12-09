@@ -63,6 +63,7 @@
     "cta": "view"
   },
 
+  "stackNote": "many tools · always growing",
   "stack": [
     { "label": "languages", "items": ["Kotlin", "Swift", "TypeScript", "JavaScript", "Java", "Objective-C", "Dart", "SQL"] },
     { "label": "backend", "items": ["Ktor", "Coroutines", "gRPC & Protobuf", "Exposed", "Node.js", "GraphQL", "Keycloak"] },
