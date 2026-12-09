@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/stats.svg" width="100%" alt="4,451 contributions in the last year">
+  <img src="assets/stats.svg" width="100%" alt="4,452 contributions in the last year">
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/heatmap.svg" width="100%" alt="3,812 contributions in the last 6 months">
+  <img src="assets/heatmap.svg" width="100%" alt="3,813 contributions in the last 6 months">
 </p>
 
 <p align="center">
