@@ -21,6 +21,20 @@
     { "id": "email", "label": "Email", "url": "mailto:mafaqcs@gmail.com" }
   ],
 
+  "impact": {
+    "title": "Impact",
+    "subtitle": "from apps I've shipped",
+    "columns": 3,
+    "tiles": [
+      { "value": "50+", "label": "Apps shipped", "note": "iOS, Android & React Native" },
+      { "value": "1M+", "label": "Downloads", "note": "on my most popular apps" },
+      { "value": "500K+", "label": "Active users", "note": "on apps I've built" },
+      { "value": "4.7+", "label": "Average rating", "note": "App Store & Google Play" },
+      { "value": "99%", "label": "Crash-free sessions", "note": "in production" },
+      { "value": "7", "label": "Client regions", "note": "US · UK · Canada · Australia ·\nEurope · Middle East · Asia" }
+    ]
+  },
+
   "now": {
     "eyebrow": "now · since feb 2026",
     "title": "Software Developer at",

@@ -31,5 +31,9 @@
 </p>
 
 <p align="center">
+  <img src="assets/impact.svg" width="100%" alt="Impact: 50+ Apps shipped, 1M+ Downloads, 500K+ Active users, 4.7+ Average rating, 99% Crash-free sessions, 7 Client regions">
+</p>
+
+<p align="center">
   <img src="assets/stack.svg" width="100%" alt="Tech I work with: Kotlin, Ktor, Coroutines, gRPC &amp; Protobuf, Exposed, PostgreSQL, Flyway, Kotest &amp; MockK, Testcontainers, Docker, Keycloak, Microservices, Event-driven, Domain-Driven Design, Functional programming, Swift, SwiftUI, UIKit, Android, React Native, Expo, TypeScript, Node.js, Next.js, GraphQL, GitHub Actions, Fastlane, Firebase, App Store &amp; Play, Dependency-Track">
 </p>

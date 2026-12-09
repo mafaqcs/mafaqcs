@@ -430,6 +430,50 @@ export function statsCard(stats, stamp, since) {
   return svg(W, total, `${fmtN(stats.total)} contributions in the last year. Busiest month ${fmtMonth(stats.busiest.key)} with ${fmtN(stats.busiest.total)}. Best single day ${fmtDate(stats.record.date)} with ${stats.record.count}.`, out);
 }
 
+/** Monospace text split into lines that fit `maxWidth`; "\n" forces a break. */
+function wrapMono(str, size, maxWidth) {
+  const maxChars = Math.floor(maxWidth / (size * 0.6));
+  return str.split('\n').flatMap((part) => {
+    const lines = [];
+    let line = '';
+    for (const word of part.split(' ')) {
+      const next = line ? `${line} ${word}` : word;
+      if (line && next.length > maxChars) {
+        lines.push(line);
+        line = word;
+      } else line = next;
+    }
+    return line ? [...lines, line] : lines;
+  });
+}
+
+/** Grid of headline numbers; the first tile is filled with the accent. */
+export function impactCard(impact) {
+  const tiles = impact.tiles ?? [];
+  const cols = impact.columns ?? 3;
+  const gap = 14;
+  const top = 70;
+  const tw = (INNER - gap * (cols - 1)) / cols;
+  const notes = tiles.map((t) => wrapMono(t.note ?? '', 11, tw - 40));
+  const th = 92 + Math.max(1, ...notes.map((n) => n.length)) * 16 + 6;
+
+  let out = heading(impact.title ?? 'Impact', impact.subtitle);
+  tiles.forEach((t, i) => {
+    const x = PAD + (i % cols) * (tw + gap);
+    const y = top + Math.floor(i / cols) * (th + gap);
+    const hot = i === 0;
+    out +=
+      rect(x, y, tw, th, { rx: 10, fill: hot ? T.yellow : T.tile, stroke: hot ? null : T.tileBorder }) +
+      text(x + 20, y + 52, t.value, { size: 40, weight: 800, fill: hot ? T.ink : T.text, fit: textWidth(t.value, 40, true), squash: true }) +
+      text(x + 20, y + 80, t.label, { size: 15.5, weight: 700, fill: hot ? T.ink : T.text }) +
+      notes[i].map((line, j) => text(x + 20, y + 102 + j * 16, line, { mono: true, size: 11, fill: hot ? T.inkSoft : T.muted })).join('');
+  });
+
+  const rows = Math.ceil(tiles.length / cols);
+  const h = top + rows * th + (rows - 1) * gap + PAD;
+  return svg(W, h, `${impact.title ?? 'Impact'}: ${tiles.map((t) => `${t.value} ${t.label} (${(t.note ?? '').replace(/\n/g, ' ')})`).join(', ')}.`, out);
+}
+
 /** Full-width "what I'm doing right now" card: role, company, and a few points. */
 export function nowCard(now) {
   const top = PAD;
@@ -622,6 +666,11 @@ ${cfg.now ? `
   ${img('now.svg', `${cfg.now.title} ${cfg.now.company}. ${cfg.now.subtitle}`)}
 </p>
 ` : ''}
+${cfg.impact ? `
+<p align="center">
+  ${img('impact.svg', `${cfg.impact.title ?? 'Impact'}: ${cfg.impact.tiles.map((t) => `${t.value} ${t.label}`).join(', ')}`)}
+</p>
+` : ''}
 
 <p align="center">
   ${img('stack.svg', `Tech I work with: ${cfg.stack.flatMap((g) => g.items).join(', ')}`)}
@@ -657,6 +706,7 @@ async function main() {
     'README.md': readme(cfg, stats, heat, featuredUrl).replace(/\n{3,}/g, '\n\n'),
   };
   for (const link of cfg.links ?? []) files[`assets/button-${link.id}.svg`] = buttonSvg(link);
+  if (cfg.impact) files['assets/impact.svg'] = impactCard(cfg.impact);
   if (cfg.now) files['assets/now.svg'] = nowCard(cfg.now);
   if (cfg.connect) files['assets/card-connect.svg'] = linkCard(cfg.connect);
   if (cfg.featured) {
