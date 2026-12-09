@@ -1,0 +1,35 @@
+{
+  "login": "mafaqcs",
+  "name": "Muhammad Afaq",
+  "greeting": "Afaq",
+  "monogram": "MA",
+  "tagline": "Mobile engineer based in Köln. I build iOS and Android apps end to end, from native Swift and Kotlin to React Native, plus the backends and CI/CD that ship them.",
+  "badge": "köln, germany",
+  "pills": ["ios engineer", "swift · swiftui", "android · kotlin", "react native", "ci/cd"],
+
+  "links": [
+    { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/mafaqcs", "primary": true }
+  ],
+
+  "connect": {
+    "eyebrow": "linkedin",
+    "title": "Let's connect",
+    "subtitle": "Muhammad Afaq · Köln",
+    "cta": "connect",
+    "url": "https://www.linkedin.com/in/mafaqcs"
+  },
+
+  "featured": {
+    "repo": "Circular-Tab-Bar",
+    "eyebrow": "open source · swift",
+    "title": "Circular Tab Bar",
+    "subtitle": "custom UIKit tab bar",
+    "cta": "view"
+  },
+
+  "stack": [
+    { "label": "mobile", "items": ["Swift", "SwiftUI", "UIKit", "Kotlin", "React Native", "Expo"], "highlight": ["Swift", "SwiftUI"] },
+    { "label": "web & api", "items": ["TypeScript", "Node.js", "Next.js", "PostgreSQL", "GraphQL"] },
+    { "label": "shipping", "items": ["Fastlane", "GitHub Actions", "Firebase", "App Store & Play", "Dependency-Track"], "highlight": ["Fastlane"] }
+  ]
+}
