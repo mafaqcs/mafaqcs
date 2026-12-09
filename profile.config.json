@@ -31,7 +31,7 @@
       { "value": "500K+", "label": "Active users", "note": "on apps I've built" },
       { "value": "4.7+", "label": "Average rating", "note": "App Store & Google Play" },
       { "value": "99%", "label": "Crash-free sessions", "note": "in production" },
-      { "value": "7", "label": "Client regions", "note": "US · UK · Canada · Australia ·\nEurope · Middle East · Asia" }
+      { "value": "7", "label": "Client regions", "note": "US · UK · Canada · Europe ·\nAustralia · Middle East · Asia" }
     ]
   },
 
