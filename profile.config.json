@@ -69,7 +69,7 @@
     { "label": "mobile", "items": ["SwiftUI", "UIKit", "Combine", "Core Data", "StoreKit", "MapKit", "Android", "Jetpack Compose", "React Native", "Expo", "Redux", "Flutter", "Push (APNs & FCM)"] },
     { "label": "web", "items": ["React", "Next.js", "Angular"] },
     { "label": "architecture", "items": ["Microservices", "Event-driven", "Domain-Driven Design", "Functional programming", "Clean Architecture", "MVVM"] },
-    { "label": "ci/cd", "items": ["GitHub Actions", "GitLab CI", "Jenkins", "Bitrise", "Codemagic", "Xcode Cloud", "Fastlane", "TestFlight", "App Store & Play", "Docker"] },
+    { "label": "ci/cd", "items": ["GitHub Actions", "GitLab CI", "Jenkins", "Xcode Cloud", "Fastlane", "TestFlight", "App Store & Play", "Docker"] },
     { "label": "data", "items": ["PostgreSQL", "Flyway", "Firebase", "MongoDB", "Realm", "SQLite"] },
     { "label": "quality", "items": ["Kotest & MockK", "JUnit", "Testcontainers", "XCTest", "Crashlytics", "Sentry", "Dependency-Track"] }
   ]
