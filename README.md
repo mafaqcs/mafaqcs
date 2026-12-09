@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/stats.svg" width="100%" alt="4,455 contributions in the last year">
+  <img src="assets/stats.svg" width="100%" alt="4,456 contributions in the last year">
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/heatmap.svg" width="100%" alt="3,816 contributions in the last 6 months">
+  <img src="assets/heatmap.svg" width="100%" alt="3,817 contributions in the last 6 months">
 </p>
 
 <p align="center">
@@ -35,5 +35,5 @@
 </p>
 
 <p align="center">
-  <img src="assets/stack.svg" width="100%" alt="Tech I work with: Kotlin, Ktor, Coroutines, gRPC &amp; Protobuf, Exposed, PostgreSQL, Flyway, Kotest &amp; MockK, Testcontainers, Docker, Keycloak, Microservices, Event-driven, Domain-Driven Design, Functional programming, Swift, SwiftUI, UIKit, Android, React Native, Expo, TypeScript, Node.js, Next.js, GraphQL, GitHub Actions, Fastlane, Firebase, App Store &amp; Play, Dependency-Track">
+  <img src="assets/stack.svg" width="100%" alt="Tech I work with: Kotlin, Swift, TypeScript, JavaScript, Java, Objective-C, Dart, SQL, Ktor, Coroutines, gRPC &amp; Protobuf, Exposed, Node.js, GraphQL, Keycloak, SwiftUI, UIKit, Combine, Core Data, StoreKit, MapKit, Android, Jetpack Compose, React Native, Expo, Redux, Flutter, Push (APNs &amp; FCM), React, Next.js, Angular, Microservices, Event-driven, Domain-Driven Design, Functional programming, Clean Architecture, MVVM, GitHub Actions, GitLab CI, Jenkins, Bitrise, Codemagic, Xcode Cloud, Fastlane, TestFlight, App Store &amp; Play, Docker, PostgreSQL, Flyway, Firebase, MongoDB, Realm, SQLite, Kotest &amp; MockK, JUnit, Testcontainers, XCTest, Crashlytics, Sentry, Dependency-Track">
 </p>

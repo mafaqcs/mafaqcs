@@ -64,10 +64,13 @@
   },
 
   "stack": [
-    { "label": "backend", "items": ["Kotlin", "Ktor", "Coroutines", "gRPC & Protobuf", "Exposed", "PostgreSQL", "Flyway", "Kotest & MockK", "Testcontainers", "Docker", "Keycloak"] },
-    { "label": "architecture", "items": ["Microservices", "Event-driven", "Domain-Driven Design", "Functional programming"] },
-    { "label": "mobile", "items": ["Swift", "SwiftUI", "UIKit", "Android", "React Native", "Expo"] },
-    { "label": "full-stack", "items": ["TypeScript", "Node.js", "Next.js", "GraphQL"] },
-    { "label": "shipping", "items": ["GitHub Actions", "Fastlane", "Firebase", "App Store & Play", "Dependency-Track"] }
+    { "label": "languages", "items": ["Kotlin", "Swift", "TypeScript", "JavaScript", "Java", "Objective-C", "Dart", "SQL"] },
+    { "label": "backend", "items": ["Ktor", "Coroutines", "gRPC & Protobuf", "Exposed", "Node.js", "GraphQL", "Keycloak"] },
+    { "label": "mobile", "items": ["SwiftUI", "UIKit", "Combine", "Core Data", "StoreKit", "MapKit", "Android", "Jetpack Compose", "React Native", "Expo", "Redux", "Flutter", "Push (APNs & FCM)"] },
+    { "label": "web", "items": ["React", "Next.js", "Angular"] },
+    { "label": "architecture", "items": ["Microservices", "Event-driven", "Domain-Driven Design", "Functional programming", "Clean Architecture", "MVVM"] },
+    { "label": "ci/cd", "items": ["GitHub Actions", "GitLab CI", "Jenkins", "Bitrise", "Codemagic", "Xcode Cloud", "Fastlane", "TestFlight", "App Store & Play", "Docker"] },
+    { "label": "data", "items": ["PostgreSQL", "Flyway", "Firebase", "MongoDB", "Realm", "SQLite"] },
+    { "label": "quality", "items": ["Kotest & MockK", "JUnit", "Testcontainers", "XCTest", "Crashlytics", "Sentry", "Dependency-Track"] }
   ]
 }

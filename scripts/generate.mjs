@@ -526,7 +526,8 @@ export function linkCard({ eyebrow, title, subtitle, cta }) {
 }
 
 export function stackCard(groups) {
-  let out = heading('What I build with', groups.map((g) => g.label).join(' · '));
+  const tools = groups.reduce((n, g) => n + g.items.length, 0);
+  let out = heading('What I build with', `${tools} tools · ${groups.length} areas`);
   const labelW = 128;
   const chipH = 32;
   let y = 74;
