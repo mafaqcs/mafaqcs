@@ -64,9 +64,9 @@
   },
 
   "stack": [
-    { "label": "backend", "items": ["Kotlin", "Ktor", "Coroutines", "gRPC & Protobuf", "Exposed", "PostgreSQL", "Flyway", "Kotest & MockK", "Testcontainers", "Docker", "Keycloak"], "highlight": ["Kotlin", "Ktor"] },
+    { "label": "backend", "items": ["Kotlin", "Ktor", "Coroutines", "gRPC & Protobuf", "Exposed", "PostgreSQL", "Flyway", "Kotest & MockK", "Testcontainers", "Docker", "Keycloak"] },
     { "label": "architecture", "items": ["Microservices", "Event-driven", "Domain-Driven Design", "Functional programming"] },
-    { "label": "mobile", "items": ["Swift", "SwiftUI", "UIKit", "Android", "React Native", "Expo"], "highlight": ["Swift"] },
+    { "label": "mobile", "items": ["Swift", "SwiftUI", "UIKit", "Android", "React Native", "Expo"] },
     { "label": "full-stack", "items": ["TypeScript", "Node.js", "Next.js", "GraphQL"] },
     { "label": "shipping", "items": ["GitHub Actions", "Fastlane", "Firebase", "App Store & Play", "Dependency-Track"] }
   ]
