@@ -408,6 +408,37 @@ export function statsCard(stats, stamp, since) {
   return svg(W, total, `${fmtN(stats.total)} contributions in the last year. Busiest month ${fmtMonth(stats.busiest.key)} with ${fmtN(stats.busiest.total)}. Best single day ${fmtDate(stats.record.date)} with ${stats.record.count}.`, out);
 }
 
+/** Full-width "what I'm doing right now" card: role, company, and a few points. */
+export function nowCard(now) {
+  const top = PAD;
+  let out =
+    `<circle class="pulse" cx="${PAD + 4}" cy="${top + 8}" r="4" fill="${T.yellow}"/>` +
+    text(PAD + 16, top + 12, now.eyebrow.toUpperCase(), { mono: true, size: 10.5, fill: T.muted, ls: 1.2 });
+
+  const titleY = top + 54;
+  const raw = esc(`${now.title} `) + `<tspan fill="${T.yellow}">${esc(now.company)}</tspan>`;
+  out += text(PAD, titleY, `${now.title} ${now.company}`, { size: 26, weight: 800, raw });
+  out += text(PAD, titleY + 28, now.subtitle, { mono: true, size: 11, fill: T.muted });
+
+  const points = now.points ?? [];
+  const gap = 14;
+  const tw = (INNER - gap * (points.length - 1)) / points.length;
+  const tileTop = titleY + 52;
+  const lineSets = points.map((p) => wrap(p.text, 13, tw - 40));
+  const th = 58 + Math.max(...lineSets.map((l) => l.length)) * 19 + 6;
+  points.forEach((p, i) => {
+    const x = PAD + i * (tw + gap);
+    out +=
+      rect(x, tileTop, tw, th, { rx: 10, fill: T.tile, stroke: T.tileBorder }) +
+      text(x + 20, tileTop + 30, String(i + 1).padStart(2, '0'), { mono: true, size: 11, weight: 700, fill: T.yellow }) +
+      text(x + 46, tileTop + 30, p.title, { size: 15.5, weight: 700 }) +
+      lineSets[i].map((line, j) => text(x + 20, tileTop + 56 + j * 19, line, { size: 13, fill: T.soft })).join('');
+  });
+
+  const h = tileTop + th + PAD;
+  return svg(W, h, `${now.title} ${now.company}. ${points.map((p) => `${p.title}: ${p.text}`).join(' ')}`, out);
+}
+
 /** Half-width card that sits next to another one in the README. */
 export function linkCard({ eyebrow, title, subtitle, cta }) {
   const w = 412;
@@ -548,7 +579,11 @@ export function readme(cfg, stats, heat, featuredUrl) {
 <p align="center">
 ${links}
 </p>
-
+${cfg.now ? `
+<p align="center">
+  ${img('now.svg', `${cfg.now.title} ${cfg.now.company}. ${cfg.now.subtitle}`)}
+</p>
+` : ''}
 <p align="center">
   ${img('stats.svg', `${fmtN(stats.total)} contributions in the last year`)}
 </p>
@@ -598,6 +633,7 @@ async function main() {
     'README.md': readme(cfg, stats, heat, featuredUrl),
   };
   for (const link of cfg.links ?? []) files[`assets/button-${link.id}.svg`] = buttonSvg(link);
+  if (cfg.now) files['assets/now.svg'] = nowCard(cfg.now);
   if (cfg.connect) files['assets/card-connect.svg'] = linkCard(cfg.connect);
   if (cfg.featured) {
     const stars = repo?.stargazers_count;

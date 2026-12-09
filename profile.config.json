@@ -5,7 +5,7 @@
   "monogram": "MA",
   "role": "Mobile engineer, now building backends in Kotlin",
   "roleHighlight": "backends in Kotlin",
-  "tagline": "My day job in Köln is building backend services in Kotlin with Ktor and gRPC. I come from mobile, shipping iOS and Android apps in Swift, Kotlin and React Native, so I design APIs with the apps that call them in mind.",
+  "tagline": "At Riedel Communications I build Kotlin microservices for a software-based intercom system used in live media and sports production. I come from mobile, shipping iOS and Android apps in Swift, Kotlin and React Native, so I design APIs with the apps that call them in mind.",
   "badge": "köln, germany",
   "pills": [
     { "label": "now: kotlin backend", "hot": true },
@@ -20,6 +20,18 @@
     { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/mafaqcs", "primary": true },
     { "id": "email", "label": "Email", "url": "mailto:mafaqcs@gmail.com" }
   ],
+
+  "now": {
+    "eyebrow": "now · since feb 2026",
+    "title": "Software Developer at",
+    "company": "Riedel Communications",
+    "subtitle": "product division · wuppertal · intercom for live media, sports & entertainment",
+    "points": [
+      { "title": "Kotlin microservices", "text": "Building and maintaining the services behind a software-based intercom system, scaled across a cluster." },
+      { "title": "Events & PostgreSQL", "text": "Services that talk over an event / message bus, and helping optimise the PostgreSQL underneath." },
+      { "title": "Tests & architecture", "text": "Unit tests with our automated testing team, and a voice in architecture: DDD and functional style." }
+    ]
+  },
 
   "connect": {
     "eyebrow": "linkedin",
@@ -39,6 +51,7 @@
 
   "stack": [
     { "label": "backend", "items": ["Kotlin", "Ktor", "Coroutines", "gRPC & Protobuf", "Exposed", "PostgreSQL", "Flyway", "Kotest & MockK", "Testcontainers", "Docker", "Keycloak"], "highlight": ["Kotlin", "Ktor"] },
+    { "label": "architecture", "items": ["Microservices", "Event-driven", "Domain-Driven Design", "Functional programming"] },
     { "label": "mobile", "items": ["Swift", "SwiftUI", "UIKit", "Android", "React Native", "Expo"], "highlight": ["Swift"] },
     { "label": "web", "items": ["TypeScript", "Node.js", "Next.js", "GraphQL"] },
     { "label": "shipping", "items": ["GitHub Actions", "Fastlane", "Firebase", "App Store & Play", "Dependency-Track"] }
