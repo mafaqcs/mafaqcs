@@ -9,7 +9,6 @@
   "badge": "köln, germany",
   "pills": [
     { "label": "now: kotlin backend", "hot": true },
-    "ktor · grpc",
     "ios · swift",
     "android · kotlin",
     "react native",
