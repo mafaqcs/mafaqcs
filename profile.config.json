@@ -3,6 +3,7 @@
   "name": "Muhammad Afaq",
   "greeting": "Afaq",
   "monogram": "MA",
+  "accent": "#FDF551",
   "role": "Mobile engineer, now building backends in Kotlin",
   "roleHighlight": "backends in Kotlin",
   "tagline": "At Riedel Communications I build Kotlin microservices for a software-based intercom system used in live media and sports production. I come from mobile, shipping iOS and Android apps in Swift, Kotlin and React Native, so I design APIs with the apps that call them in mind.",

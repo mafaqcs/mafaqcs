@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseCalendarHtml, computeStats, heatWindow, heatLevels, toMs, toISO } from './generate.mjs';
+import { parseCalendarHtml, computeStats, heatWindow, heatLevels, toMs, toISO, applyAccent, T } from './generate.mjs';
 
 const DAY = 86_400_000;
 const series = (end, n, f) => Array.from({ length: n }, (_, i) => {
@@ -65,4 +65,15 @@ test('heat levels: zero is empty, the biggest days are brightest', () => {
   assert.equal(level(1), 1);
   assert.equal(level(200), 5);
   assert.ok(level(6) > level(2));
+});
+
+test('accent colour drives the yellow and the heatmap shades', () => {
+  applyAccent('#FDF551');
+  assert.equal(T.yellow, '#FDF551');
+  assert.equal(T.heat.at(-1), '#FDF551');
+  assert.equal(T.yellowTint, 'rgba(253,245,81,0.08)');
+  for (const c of T.heat) assert.match(c, /^#[0-9a-f]{6}$/i);
+  // shades get brighter from quiet to busy days
+  const lum = (c) => [1, 3, 5].reduce((n, i) => n + parseInt(c.slice(i, i + 2), 16), 0);
+  for (let i = 1; i < T.heat.length; i++) assert.ok(lum(T.heat[i]) > lum(T.heat[i - 1]));
 });

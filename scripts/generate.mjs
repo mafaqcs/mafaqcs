@@ -20,20 +20,42 @@ export const T = {
   border: '#242426',
   tile: '#161618',
   tileBorder: '#2a2a2d',
-  yellow: '#FFD60A',
   ink: '#0b0b0b',
-  inkSoft: '#3d3400',
   text: '#f4f4f5',
   soft: '#c9c9ce',
   muted: '#8b8b91',
   dim: '#5f5f65',
   bar: '#2a2a2d',
-  // 0 = no contributions, 1..5 = quantile buckets of the busy days
-  heat: ['#18181a', '#2d2913', '#4f4715', '#887610', '#cdab0b', '#FFD60A'],
   heatText: [null, '#a1a1a6', '#d6d6da', '#f4f4f5', '#141414', '#0b0b0b'],
   sans: "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
   mono: "ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace",
 };
+
+// The accent ("accent" in profile.config.json) drives every yellow on the page,
+// including the heatmap: its hue is kept, while saturation and lightness step
+// down to a dark olive for quiet days.
+const hex2 = (n) => Math.round(n * 255).toString(16).padStart(2, '0');
+function hsl(h, s, l) {
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+  const m = l - c / 2;
+  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return `#${hex2(r + m)}${hex2(g + m)}${hex2(b + m)}`;
+}
+export function applyAccent(accent) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(accent.slice(i, i + 2), 16) / 255);
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+  const h = d === 0 ? 0 : max === r ? 60 * (((g - b) / d) % 6) : max === g ? 60 * ((b - r) / d + 2) : 60 * ((r - g) / d + 4);
+  const hue = (h + 360) % 360;
+  Object.assign(T, {
+    yellow: accent,
+    yellowTint: `rgba(${Math.round(r * 255)},${Math.round(g * 255)},${Math.round(b * 255)},0.08)`,
+    inkSoft: hsl(hue, 1, 0.12), // small text on the accent fill
+    // 0 = no contributions, 1..5 = quantile buckets of the busy days
+    heat: ['#18181a', hsl(hue, 0.41, 0.125), hsl(hue, 0.58, 0.196), hsl(hue, 0.79, 0.298), hsl(hue, 0.9, 0.42), accent],
+  });
+}
+applyAccent('#FFD60A');
 
 const W = 840; // full-width card; GitHub scales it to the README column
 const PAD = 32;
@@ -349,7 +371,7 @@ export function headerCard(cfg) {
       px = hx;
       py += 34;
     }
-    out += pill(px, py, label, hot ? { stroke: T.yellow, color: T.yellow, fill: 'rgba(255,214,10,0.08)', weight: 700 } : {}).svg;
+    out += pill(px, py, label, hot ? { stroke: T.yellow, color: T.yellow, fill: T.yellowTint, weight: 700 } : {}).svg;
     px += w + 8;
   }
   out += `</g>`;
@@ -477,7 +499,7 @@ export function stackCard(groups) {
         y += chipH + 8;
       }
       out +=
-        rect(x, y, cw, chipH, { rx: 8, fill: hot ? 'rgba(255,214,10,0.08)' : T.tile, stroke: hot ? T.yellow : T.tileBorder }) +
+        rect(x, y, cw, chipH, { rx: 8, fill: hot ? T.yellowTint : T.tile, stroke: hot ? T.yellow : T.tileBorder }) +
         text(x + 13, y + 21, item, { size: 13.5, weight: hot ? 700 : 500, fill: hot ? T.yellow : T.text, fit: tw });
       x += cw + 8;
     }
@@ -611,6 +633,7 @@ ${cfg.now ? `
 
 async function main() {
   const cfg = JSON.parse(await readFile(path.join(ROOT, 'profile.config.json'), 'utf8'));
+  if (cfg.accent) applyAccent(cfg.accent);
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
 
   const { days, source } = await loadCalendar(cfg.login, token);
@@ -650,7 +673,7 @@ async function main() {
   console.log(`wrote ${Object.keys(files).length} files`);
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch((e) => {
     console.error(e.message);
     process.exit(1);
