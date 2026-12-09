@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="https://www.linkedin.com/in/mafaqcs"><img src="assets/card-connect.svg" width="49%" alt="Let's connect: Muhammad Afaq · Köln"></a>
-  <a href="https://github.com/mafaqcs/Circular-Tab-Bar"><img src="assets/card-featured.svg" width="49%" alt="Circular Tab Bar: custom UIKit tab bar"></a>
+  <a href="https://github.com/mafaqcs/CurvedTabBar"><img src="assets/card-featured.svg" width="49%" alt="Curved Tab Bar: UIKit tab bar with a floating center button"></a>
 </p>
 
 <p align="center">

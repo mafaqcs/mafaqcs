@@ -41,10 +41,10 @@
   },
 
   "featured": {
-    "repo": "Circular-Tab-Bar",
+    "repo": "CurvedTabBar",
     "eyebrow": "open source · swift",
-    "title": "Circular Tab Bar",
-    "subtitle": "custom UIKit tab bar",
+    "title": "Curved Tab Bar",
+    "subtitle": "UIKit tab bar with a floating center button",
     "cta": "view"
   },
 
