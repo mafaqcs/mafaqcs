@@ -3,12 +3,22 @@
   "name": "Muhammad Afaq",
   "greeting": "Afaq",
   "monogram": "MA",
-  "tagline": "Mobile engineer based in Köln. I build iOS and Android apps end to end, from native Swift and Kotlin to React Native, plus the backends and CI/CD that ship them.",
+  "role": "Mobile engineer, now building backends in Kotlin",
+  "roleHighlight": "backends in Kotlin",
+  "tagline": "My day job in Köln is building backend services in Kotlin with Ktor and gRPC. I come from mobile, shipping iOS and Android apps in Swift, Kotlin and React Native, so I design APIs with the apps that call them in mind.",
   "badge": "köln, germany",
-  "pills": ["ios engineer", "swift · swiftui", "android · kotlin", "react native", "ci/cd"],
+  "pills": [
+    { "label": "now: kotlin backend", "hot": true },
+    "ktor · grpc",
+    "ios · swift",
+    "android · kotlin",
+    "react native",
+    "ci/cd"
+  ],
 
   "links": [
-    { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/mafaqcs", "primary": true }
+    { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/mafaqcs", "primary": true },
+    { "id": "email", "label": "Email", "url": "mailto:mafaqcs@gmail.com" }
   ],
 
   "connect": {
@@ -28,8 +38,9 @@
   },
 
   "stack": [
-    { "label": "mobile", "items": ["Swift", "SwiftUI", "UIKit", "Kotlin", "React Native", "Expo"], "highlight": ["Swift", "SwiftUI"] },
-    { "label": "web & api", "items": ["TypeScript", "Node.js", "Next.js", "PostgreSQL", "GraphQL"] },
-    { "label": "shipping", "items": ["Fastlane", "GitHub Actions", "Firebase", "App Store & Play", "Dependency-Track"], "highlight": ["Fastlane"] }
+    { "label": "backend", "items": ["Kotlin", "Ktor", "Coroutines", "gRPC & Protobuf", "Exposed", "PostgreSQL", "Flyway", "Kotest & MockK", "Testcontainers", "Docker", "Keycloak"], "highlight": ["Kotlin", "Ktor"] },
+    { "label": "mobile", "items": ["Swift", "SwiftUI", "UIKit", "Android", "React Native", "Expo"], "highlight": ["Swift"] },
+    { "label": "web", "items": ["TypeScript", "Node.js", "Next.js", "GraphQL"] },
+    { "label": "shipping", "items": ["GitHub Actions", "Fastlane", "Firebase", "App Store & Play", "Dependency-Track"] }
   ]
 }
