@@ -27,9 +27,9 @@
 </p>
 
 <p align="center">
-  <img src="assets/stack.svg" width="100%" alt="Tech I work with: Kotlin, Ktor, Coroutines, gRPC &amp; Protobuf, Exposed, PostgreSQL, Flyway, Kotest &amp; MockK, Testcontainers, Docker, Keycloak, Microservices, Event-driven, Domain-Driven Design, Functional programming, Swift, SwiftUI, UIKit, Android, React Native, Expo, TypeScript, Node.js, Next.js, GraphQL, GitHub Actions, Fastlane, Firebase, App Store &amp; Play, Dependency-Track">
+  <img src="assets/months.svg" width="100%" alt="Contributions per month, last 12 months">
 </p>
 
 <p align="center">
-  <img src="assets/months.svg" width="100%" alt="Contributions per month, last 12 months">
+  <img src="assets/stack.svg" width="100%" alt="Tech I work with: Kotlin, Ktor, Coroutines, gRPC &amp; Protobuf, Exposed, PostgreSQL, Flyway, Kotest &amp; MockK, Testcontainers, Docker, Keycloak, Microservices, Event-driven, Domain-Driven Design, Functional programming, Swift, SwiftUI, UIKit, Android, React Native, Expo, TypeScript, Node.js, Next.js, GraphQL, GitHub Actions, Fastlane, Firebase, App Store &amp; Play, Dependency-Track">
 </p>
