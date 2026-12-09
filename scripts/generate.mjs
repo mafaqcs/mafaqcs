@@ -579,11 +579,7 @@ export function readme(cfg, stats, heat, featuredUrl) {
 <p align="center">
 ${links}
 </p>
-${cfg.now ? `
-<p align="center">
-  ${img('now.svg', `${cfg.now.title} ${cfg.now.company}. ${cfg.now.subtitle}`)}
-</p>
-` : ''}
+
 <p align="center">
   ${img('stats.svg', `${fmtN(stats.total)} contributions in the last year`)}
 </p>
@@ -599,6 +595,11 @@ ${side}
 <p align="center">
   ${img('months.svg', 'Contributions per month, last 12 months')}
 </p>
+${cfg.now ? `
+<p align="center">
+  ${img('now.svg', `${cfg.now.title} ${cfg.now.company}. ${cfg.now.subtitle}`)}
+</p>
+` : ''}
 
 <p align="center">
   ${img('stack.svg', `Tech I work with: ${cfg.stack.flatMap((g) => g.items).join(', ')}`)}
@@ -630,7 +631,7 @@ async function main() {
     'assets/stack.svg': stackCard(cfg.stack),
     'assets/heatmap.svg': heatmapCard(heat),
     'assets/months.svg': monthsCard(stats),
-    'README.md': readme(cfg, stats, heat, featuredUrl),
+    'README.md': readme(cfg, stats, heat, featuredUrl).replace(/\n{3,}/g, '\n\n'),
   };
   for (const link of cfg.links ?? []) files[`assets/button-${link.id}.svg`] = buttonSvg(link);
   if (cfg.now) files['assets/now.svg'] = nowCard(cfg.now);

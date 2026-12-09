@@ -10,10 +10,6 @@
 </p>
 
 <p align="center">
-  <img src="assets/now.svg" width="100%" alt="Software Developer at Riedel Communications. product division · wuppertal · intercom for live media, sports &amp; entertainment">
-</p>
-
-<p align="center">
   <img src="assets/stats.svg" width="100%" alt="4,450 contributions in the last year">
 </p>
 
@@ -28,6 +24,10 @@
 
 <p align="center">
   <img src="assets/months.svg" width="100%" alt="Contributions per month, last 12 months">
+</p>
+
+<p align="center">
+  <img src="assets/now.svg" width="100%" alt="Software Developer at Riedel Communications. product division · wuppertal · intercom for live media, sports &amp; entertainment">
 </p>
 
 <p align="center">
